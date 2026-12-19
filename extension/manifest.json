@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Fahrtkosten-Rechner – stadtmobil Stuttgart",
+  "short_name": "Fahrtkosten-Rechner",
+  "version": "1.0.0",
+  "description": "Zeigt auf stuttgart.stadtmobil.de eine Leiste mit voraussichtlichen Fahrtkosten. Die Preise werden live von der Tarifseite gelesen.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://stuttgart.stadtmobil.de/*"],
+      "js": [
+        "shared/parser.js",
+        "shared/calculator.js",
+        "content/styles.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "fahrtkostenrechner@stadtmobil-calc.de",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}
