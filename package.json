@@ -5,7 +5,7 @@
   "description": "Firefox-Add-on: Fahrtkostenrechner-Leiste für stuttgart.stadtmobil.de",
   "scripts": {
     "test": "node --test tests/parser.test.cjs tests/calculator.test.cjs",
-    "lint": "web-ext lint --source-dir extension",
+    "lint": "web-ext lint --source-dir extension --self-hosted",
     "check": "npm test && npm run lint",
     "build": "web-ext build --source-dir extension --artifacts-dir dist --filename stadtmobil-fahrtkostenrechner-1.0.0.xpi --overwrite-dest",
     "start": "web-ext run --source-dir extension"
