@@ -58,7 +58,7 @@ Release-Firefox lädt unsignierte Add-ons nur temporär. Für eine dauerhafte In
 - über [addons.mozilla.org](https://addons.mozilla.org/developer/) (XPI dort hochladen, Option **„Selbständig“** wählen) oder
 - mit [`web-ext sign`](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/#web-ext-sign) und API-Zugangsdaten.
 
-Bei der Option **„Selbständig“** (self-hosted) signiert Mozilla das XPI, du lädst es im Entwicklercenter herunter und verteilst es selbst. Das Manifest enthält dafür `browser_specific_settings.gecko.update_url` mit `https://github.com/docbyte/stadtmobilcalc`. Für die reine Signatur genügt der Eintrag; damit Firefox automatische Updates findet, muss unter dieser URL tatsächlich ein öffentlich erreichbares Update-Manifest (JSON) liegen. Das Repository ist derzeit privat; die URL ist daher nur als Platzhalter für die Selbstverteilung geeignet.
+Bei der Option **„Selbständig“** (self-hosted) signiert Mozilla das XPI, du lädst es im Entwicklercenter herunter und verteilst es selbst. Das Manifest enthält dafür `browser_specific_settings.gecko.id` mit `stuttgart-stadtmobilcalc@m4dd0ns` und `browser_specific_settings.gecko.update_url` mit `https://github.com/m4dd0ns/stg-stadtmobilcalc`. Für die reine Signatur genügt der Eintrag; damit Firefox automatische Updates findet, muss unter dieser URL tatsächlich ein öffentlich erreichbares Update-Manifest (JSON) liegen. Solange das Repository privat ist, ist die URL daher nur als Platzhalter für die Selbstverteilung geeignet.
 
 In Firefox Developer Edition oder Nightly kann man alternativ `xpinstall.signatures.required` in `about:config` auf `false` setzen und die XPI über `about:addons` installieren.
 
